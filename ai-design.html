@@ -213,7 +213,7 @@
           </div>
         </div>
         <div class="agent-chat-inputbar">
-          <input type="text" class="agent-chat-input" data-en-placeholder="Type your question..." data-zh-placeholder="输入你的问题..." placeholder="输入你的问题..." autocomplete="off" />
+          <textarea class="agent-chat-input" rows="1" data-en-placeholder="Type your question..." data-zh-placeholder="输入你的问题..." placeholder="输入你的问题..." autocomplete="off"></textarea>
           <button class="agent-chat-sendbtn" type="button"><i class="fa-solid fa-paper-plane"></i></button>
         </div>
       </div>
@@ -234,7 +234,7 @@
           </div>
         </div>
         <div class="agent-chat-inputbar">
-          <input type="text" class="agent-chat-input" data-en-placeholder="Type your question..." data-zh-placeholder="输入你的问题..." placeholder="输入你的问题..." autocomplete="off" />
+          <textarea class="agent-chat-input" rows="1" data-en-placeholder="Type your question..." data-zh-placeholder="输入你的问题..." placeholder="输入你的问题..." autocomplete="off"></textarea>
           <button class="agent-chat-sendbtn" type="button"><i class="fa-solid fa-paper-plane"></i></button>
         </div>
       </div>
@@ -258,7 +258,7 @@
         <div class="agent-chat-inputbar">
           <button class="agent-chat-filebtn" type="button" title="上传文件"><i class="fa-solid fa-paperclip"></i></button>
           <input type="file" class="agent-chat-fileinput" style="display:none;" />
-          <input type="text" class="agent-chat-input" data-en-placeholder="Type your question..." data-zh-placeholder="输入你的问题..." placeholder="输入你的问题..." autocomplete="off" />
+          <textarea class="agent-chat-input" rows="1" data-en-placeholder="Type your question..." data-zh-placeholder="输入你的问题..." placeholder="输入你的问题..." autocomplete="off"></textarea>
           <button class="agent-chat-sendbtn" type="button"><i class="fa-solid fa-paper-plane"></i></button>
         </div>
       </div>
@@ -282,7 +282,7 @@
         <div class="agent-chat-inputbar">
           <button class="agent-chat-filebtn" type="button" title="上传文件"><i class="fa-solid fa-paperclip"></i></button>
           <input type="file" class="agent-chat-fileinput" style="display:none;" />
-          <input type="text" class="agent-chat-input" data-en-placeholder="Type your question..." data-zh-placeholder="输入你的问题..." placeholder="输入你的问题..." autocomplete="off" />
+          <textarea class="agent-chat-input" rows="1" data-en-placeholder="Type your question..." data-zh-placeholder="输入你的问题..." placeholder="输入你的问题..." autocomplete="off"></textarea>
           <button class="agent-chat-sendbtn" type="button"><i class="fa-solid fa-paper-plane"></i></button>
         </div>
       </div>
@@ -394,8 +394,6 @@
   </div>
 
   <script src="script.js"></script>
-  <!-- Coze Chat SDK -->
-  <script src="https://lf-cdn.coze.cn/obj/unpkg/flow-platform/chat-app-sdk/1.2.0-beta.19/libs/cn/index.js"></script>
   <script>
     (function() {
       var COZE_TOKEN = 'pat_IP4fzmSHroUrTx2xh6Zk5SW2E5YlKQlJZyT2Zx4DFq6LQgP41XDdtOJJFhfGdmiw';
@@ -405,6 +403,69 @@
         var div = document.createElement('div');
         div.textContent = str;
         return div.innerHTML;
+      }
+
+      // Minimal Markdown renderer. Escapes first, so output is always safe.
+      function renderMarkdown(text) {
+        if (!text) return '';
+        var blocks = [];
+        // 1. Pull out fenced code blocks so nothing else rewrites them
+        var src = String(text).replace(/```([\s\S]*?)```/g, function(_, code) {
+          blocks.push(code.replace(/^[a-zA-Z0-9]*\n/, ''));
+          return '\u0000CODE' + (blocks.length - 1) + '\u0000';
+        });
+        var html = escapeHtml(src);
+        // 2. Inline code
+        html = html.replace(/`([^`\n]+)`/g, '<code>$1</code>');
+        // 3. Headings
+        html = html.replace(/^\s*#{4,6}\s+(.+)$/gm, '<h6>$1</h6>')
+                   .replace(/^\s*###\s+(.+)$/gm, '<h5>$1</h5>')
+                   .replace(/^\s*##\s+(.+)$/gm, '<h4>$1</h4>')
+                   .replace(/^\s*#\s+(.+)$/gm, '<h3>$1</h3>');
+        // 4. Horizontal rule
+        html = html.replace(/^\s*([-*_])\s*\1\s*\1[-*_\s]*$/gm, '<hr>');
+        // 5. Blockquote
+        html = html.replace(/^\s*&gt;\s?(.*)$/gm, '<blockquote>$1</blockquote>');
+        // 6. Emphasis
+        html = html.replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>')
+                   .replace(/(^|[^*\w])\*([^*\n]+)\*(?![*\w])/g, '$1<em>$2</em>');
+        // 7. Links (http/https only)
+        html = html.replace(/\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)/g,
+          '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+        // 8. Lists
+        html = html.replace(/^\s*(?:[-*+])\s+(.+)$/gm, '<li data-ul>$1</li>')
+                   .replace(/^\s*\d+[.)]\s+(.+)$/gm, '<li data-ol>$1</li>');
+        html = html.replace(/(?:<li data-ul>[\s\S]*?<\/li>\n?)+/g, function(m) {
+          return '<ul>' + m.replace(/ data-ul/g, '') + '</ul>';
+        });
+        html = html.replace(/(?:<li data-ol>[\s\S]*?<\/li>\n?)+/g, function(m) {
+          return '<ol>' + m.replace(/ data-ol/g, '') + '</ol>';
+        });
+        // 9. Restore code blocks
+        html = html.replace(/\u0000CODE(\d+)\u0000/g, function(m, i) {
+          var code = blocks[+i];
+          if (code === undefined) return m;
+          return '<pre><code>' + escapeHtml(code.replace(/\n$/, '')) + '</code></pre>';
+        });
+        // 10. Remaining newlines -> <br>, but not around block-level tags
+        html = html.replace(/\n{2,}/g, '\n').replace(/\n/g, '<br>');
+        html = html.replace(/<br>\s*(<\/?(?:ul|ol|li|pre|h[3-6]|blockquote|hr)\b[^>]*>)/g, '$1')
+                   .replace(/(<\/(?:ul|ol|li|pre|h[3-6]|blockquote)>|<hr>)\s*<br>/g, '$1');
+        return html;
+      }
+
+      // Render an AI reply into a bubble (Markdown-aware)
+      function setBubble(el, text) {
+        el.innerHTML = renderMarkdown(text);
+      }
+
+      // File upload limits
+      var MAX_FILE_BYTES = 20 * 1024 * 1024; // 20MB
+      var ALLOWED_FILE_EXT = ['pdf', 'doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx',
+                              'txt', 'md', 'csv', 'json', 'png', 'jpg', 'jpeg', 'webp'];
+      function isAllowedFile(name) {
+        var ext = (name.split('.').pop() || '').toLowerCase();
+        return ALLOWED_FILE_EXT.indexOf(ext) !== -1;
       }
 
       // Agent configs: viewId -> { bot_id, name, type }
@@ -529,19 +590,21 @@
                 .then(function(res) { return res.json(); })
                 .then(function(msgData) {
                   if (msgData.code === 0 && msgData.data) {
-                    var answer = '';
+                    var parts = [];
                     msgData.data.forEach(function(msg) {
-                      if (msg.role === 'assistant' && msg.type === 'answer') {
-                        answer += msg.content;
+                      if (msg.role === 'assistant' && msg.type === 'answer' && msg.content) {
+                        parts.push(String(msg.content).trim());
                       }
                     });
-                    onDone(answer || '抱歉，没有获取到回复。');
+                    onDone(parts.join('\n\n') || '抱歉，没有获取到回复。');
                   } else {
-                    onDone('获取回复失败。');
+                    onDone('获取回复失败：' + (msgData.msg || '未知错误'));
                   }
                 });
               } else if (status === 'failed') {
-                onDone('抱歉，Agent 处理失败，请稍后重试。');
+                var le = data.data.last_error || {};
+                var detail = le.msg ? '（' + le.msg + (le.code ? ' / code ' + le.code : '') + '）' : '';
+                onDone('抱歉，Agent 处理失败' + detail + '，请稍后重试。');
               } else if (pollCount < maxPolls) {
                 setTimeout(poll, pollInterval);
               } else {
@@ -699,6 +762,7 @@
       // ===== Chat send for each agent view =====
       document.querySelectorAll('.agent-chat-view').forEach(function(view) {
         var input = view.querySelector('.agent-chat-input');
+        var inputPlaceholder = input ? input.placeholder : '';
         var sendBtn = view.querySelector('.agent-chat-sendbtn');
         var messages = view.querySelector('.agent-chat-messages');
         var fileBtn = view.querySelector('.agent-chat-filebtn');
@@ -707,6 +771,18 @@
         var viewId = view.id.replace('view-', '');
         var config = agentConfigs[viewId];
         var pendingFile = null;
+        var sending = false;
+
+        function lockSend() {
+          sending = true;
+          if (sendBtn) sendBtn.disabled = true;
+          if (input) input.placeholder = '等待回复中...';
+        }
+        function unlockSend() {
+          sending = false;
+          if (sendBtn) sendBtn.disabled = false;
+          if (input) input.placeholder = inputPlaceholder;
+        }
 
         // File upload handling
         if (fileBtn && fileInput) {
@@ -715,7 +791,18 @@
           });
           fileInput.addEventListener('change', function() {
             if (fileInput.files && fileInput.files[0]) {
-              pendingFile = fileInput.files[0];
+              var picked = fileInput.files[0];
+              if (picked.size > MAX_FILE_BYTES) {
+                alert('文件超过 ' + (MAX_FILE_BYTES / 1024 / 1024) + 'MB，请换一个更小的文件。');
+                fileInput.value = '';
+                return;
+              }
+              if (!isAllowedFile(picked.name)) {
+                alert('暂不支持这种文件类型。支持：' + ALLOWED_FILE_EXT.join('、'));
+                fileInput.value = '';
+                return;
+              }
+              pendingFile = picked;
               filePreview.innerHTML = '<span class="file-tag"><i class="fa-solid fa-file"></i>' +
                 escapeHtml(pendingFile.name) + '<span class="file-remove" title="移除文件">&times;</span></span>';
               filePreview.style.display = 'flex';
@@ -730,9 +817,12 @@
         }
 
         function send() {
+          if (sending) return;
           var text = input.value.trim();
           if (!text && !pendingFile) return;
+          lockSend();
           input.value = '';
+          input.style.height = '';
           var currentFile = pendingFile;
           pendingFile = null;
           if (fileInput) fileInput.value = '';
@@ -769,8 +859,9 @@
             if (config.type === 'workflow') {
               typing.classList.remove('chat-typing');
               sendToCozeWorkflow(config.workflow_id, config.bot_id, text, function(reply) {
-                typing.textContent = reply;
+                setBubble(typing, reply);
                 messages.scrollTop = messages.scrollHeight;
+                unlockSend();
               }, typing);
             } else if (currentFile) {
               // Upload file first, then send with file_id
@@ -782,6 +873,7 @@
                   errMsg.textContent = '文件上传失败：' + err;
                   messages.appendChild(errMsg);
                   messages.scrollTop = messages.scrollHeight;
+                  unlockSend();
                   return;
                 }
                 typing.textContent = '正在思考...';
@@ -789,9 +881,10 @@
                   typing.remove();
                   var aiMsg = document.createElement('div');
                   aiMsg.className = 'chat-bubble chat-bubble-ai';
-                  aiMsg.textContent = reply;
+                  setBubble(aiMsg, reply);
                   messages.appendChild(aiMsg);
                   messages.scrollTop = messages.scrollHeight;
+                  unlockSend();
                 });
               });
             } else {
@@ -800,9 +893,10 @@
                 typing.remove();
                 var aiMsg = document.createElement('div');
                 aiMsg.className = 'chat-bubble chat-bubble-ai';
-                aiMsg.textContent = reply;
+                setBubble(aiMsg, reply);
                 messages.appendChild(aiMsg);
                 messages.scrollTop = messages.scrollHeight;
+                unlockSend();
               });
             }
           } else {
@@ -813,13 +907,25 @@
               aiMsg.textContent = '此 Agent 尚未接入，请提供 Bot ID 后激活。';
               messages.appendChild(aiMsg);
               messages.scrollTop = messages.scrollHeight;
+              unlockSend();
             }, 600);
           }
         }
 
+        // Auto-grow the textarea as the user types (capped by CSS max-height)
+        function autoGrow() {
+          input.style.height = 'auto';
+          input.style.height = Math.min(input.scrollHeight, 120) + 'px';
+        }
+        if (input) input.addEventListener('input', autoGrow);
+
         if (sendBtn) sendBtn.addEventListener('click', send);
         if (input) input.addEventListener('keydown', function(e) {
-          if (e.key === 'Enter') { e.preventDefault(); send(); }
+          // Enter sends; Shift+Enter (or IME composition) inserts a newline
+          if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
+            e.preventDefault();
+            send();
+          }
         });
       });
       // ===== Tooltip positioning: move tips to portal (above cursor/backdrop) =====

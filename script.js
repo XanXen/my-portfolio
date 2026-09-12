@@ -228,7 +228,7 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         });
     } else {
-        console.error("未找到 .menu-btn 或 .nav-links 元素");
+        // This page has no mobile nav bar; nothing to wire up.
     }
 
     // 平滑滚动函数
@@ -503,7 +503,7 @@ function initMobileControls() {
 function init3DModel() {
     const container = document.getElementById('model-container');
     if (!container) {
-        console.error('找不到 model-container 元素');
+        // This page has no 3D model section; skip silently.
         return;
     }
 
