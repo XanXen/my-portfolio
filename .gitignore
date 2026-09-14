@@ -9,6 +9,7 @@
 .codex/
 
 # 依赖（本地为软链接）
+node_modules
 node_modules/
 
 # 本地脚本与产物，非网站内容
