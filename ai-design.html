@@ -856,7 +856,7 @@
           messages.scrollTop = messages.scrollHeight;
 
           if (viewId === 'agent-xundian' && !currentFile) {
-            fetch('http://127.0.0.1:8000/store-visit', {
+            fetch('https://ninety-actors-create.loca.lt/store-visit', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({ user_input: text })
@@ -875,7 +875,7 @@
               typing.remove();
               var aiMsg = document.createElement('div');
               aiMsg.className = 'chat-bubble chat-bubble-ai';
-              aiMsg.textContent = '连不上这台电脑上的巡店助手。请先在本机启动接口：cd 巡店项目 && .venv/bin/uvicorn api:app --port 8000';
+              aiMsg.textContent = '巡店助手这会儿连不上。它跑在韩震的电脑上，电脑关机或程序停了就会失败。';
               messages.appendChild(aiMsg);
               messages.scrollTop = messages.scrollHeight;
               unlockSend();
