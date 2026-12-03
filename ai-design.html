@@ -855,7 +855,32 @@
           messages.appendChild(typing);
           messages.scrollTop = messages.scrollHeight;
 
-          if (config && (config.bot_id || config.workflow_id)) {
+          if (viewId === 'agent-xundian' && !currentFile) {
+            fetch('http://127.0.0.1:8000/store-visit', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ user_input: text })
+            })
+            .then(function(res) { return res.json(); })
+            .then(function(data) {
+              typing.remove();
+              var aiMsg = document.createElement('div');
+              aiMsg.className = 'chat-bubble chat-bubble-ai';
+              setBubble(aiMsg, (data && data.final_answer) || '没有返回巡店结果');
+              messages.appendChild(aiMsg);
+              messages.scrollTop = messages.scrollHeight;
+              unlockSend();
+            })
+            .catch(function() {
+              typing.remove();
+              var aiMsg = document.createElement('div');
+              aiMsg.className = 'chat-bubble chat-bubble-ai';
+              aiMsg.textContent = '连不上这台电脑上的巡店助手。请先在本机启动接口：cd 巡店项目 && .venv/bin/uvicorn api:app --port 8000';
+              messages.appendChild(aiMsg);
+              messages.scrollTop = messages.scrollHeight;
+              unlockSend();
+            });
+          } else if (config && (config.bot_id || config.workflow_id)) {
             if (config.type === 'workflow') {
               typing.classList.remove('chat-typing');
               sendToCozeWorkflow(config.workflow_id, config.bot_id, text, function(reply) {
