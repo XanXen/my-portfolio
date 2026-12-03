@@ -858,10 +858,16 @@
           if (viewId === 'agent-xundian' && !currentFile) {
             fetch('https://ninety-actors-create.loca.lt/store-visit', {
               method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
+              headers: {
+                'Content-Type': 'application/json',
+                'Bypass-Tunnel-Reminder': 'true'
+              },
               body: JSON.stringify({ user_input: text })
             })
-            .then(function(res) { return res.json(); })
+            .then(function(res) {
+              if (!res.ok) throw new Error('bad status');
+              return res.json();
+            })
             .then(function(data) {
               typing.remove();
               var aiMsg = document.createElement('div');
