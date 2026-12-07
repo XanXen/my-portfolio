@@ -7,6 +7,16 @@
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="ai-design.css">
     <script src="https://kit.fontawesome.com/4ab0ddf8ee.js" crossorigin="anonymous" defer></script>
+    <style>
+      /* Wider preview for the engineering-portfolio card (4 long milestones) */
+      .agent-card-tip.tip-store { width: 452px; }
+      .agent-card-tip.tip-store .preview-flow { gap: 2px; }
+      .agent-card-tip.tip-store .flow-node span {
+        max-width: 96px;
+        font-size: 10px;
+        white-space: nowrap;
+      }
+    </style>
 </head>
 <body style="margin:0; padding:0; background:#f5f3ff;">
 
@@ -48,7 +58,7 @@
           <div class="agent-nav-divider"></div>
           <div class="agent-nav-label" data-en="Agents" data-zh="智能体">Agents</div>
           <ul class="agent-nav">
-            <li><a href="#" data-view="agent-xundian"><i class="fa-solid fa-store"></i><span data-en="AI Store Inspector" data-zh="AI巡店助手">AI巡店助手</span></a></li>
+            <li><a href="ai-store-visit/index.html"><i class="fa-solid fa-store"></i><span data-en="AI Store Inspector" data-zh="AI巡店助手">AI巡店助手</span></a></li>
             <li><a href="#" data-view="agent-fenxi"><i class="fa-solid fa-chart-column"></i><span data-en="AI Analytics Assistant" data-zh="AI智能分析助理">AI智能分析助理</span></a></li>
             <li><a href="#" data-view="agent-hetong"><i class="fa-solid fa-file-contract"></i><span data-en="AI Contract" data-zh="AI智能合同">AI智能合同</span></a></li>
             <li><a href="#" data-view="agent-kefu"><i class="fa-solid fa-headset"></i><span data-en="AI Customer Service" data-zh="AI智能客服">AI智能客服</span></a></li>
@@ -77,27 +87,27 @@
           </div>
 
           <div class="agent-cards-row agent-row-3">
-            <div class="agent-card has-tip" data-view="agent-xundian">
+            <div class="agent-card has-tip" data-href="ai-store-visit/index.html">
               <div class="agent-card-icon" style="background:#8680e3;"><i class="fa-solid fa-store"></i></div>
               <div class="agent-card-name" data-en="AI Store Inspector" data-zh="AI巡店助手">AI巡店助手</div>
-              <div class="agent-card-tip">
+              <div class="agent-card-tip tip-store">
                 <div class="card-tip-preview">
                   <div class="preview-banner" style="background: linear-gradient(135deg, #8680e3 0%, #a78bfa 100%);">
                     <i class="fa-solid fa-store"></i>
-                    <span data-en="AI Store Inspector · Workflow Preview" data-zh="AI巡店助手 · 工作流预览">AI巡店助手 · 工作流预览</span>
+                    <span data-en="AI Store Inspector · Engineering Portfolio" data-zh="AI巡店助手 · 工程证据流作品集">AI巡店助手 · 工程证据流作品集</span>
                   </div>
                   <div class="preview-flow">
-                    <div class="flow-node"><div class="flow-dot"></div><span>NLP查询改写</span></div>
+                    <div class="flow-node"><div class="flow-dot"></div><span>问题背景与痛点</span></div>
                     <div class="flow-arrow"><i class="fa-solid fa-chevron-right"></i></div>
-                    <div class="flow-node"><div class="flow-dot"></div><span>优先级筛选门店</span></div>
+                    <div class="flow-node"><div class="flow-dot"></div><span>方案权衡与状态机</span></div>
                     <div class="flow-arrow"><i class="fa-solid fa-chevron-right"></i></div>
-                    <div class="flow-node"><div class="flow-dot"></div><span>高德地图路线规划</span></div>
+                    <div class="flow-node"><div class="flow-dot"></div><span>实机回放与护栏</span></div>
                     <div class="flow-arrow"><i class="fa-solid fa-chevron-right"></i></div>
-                    <div class="flow-node"><div class="flow-dot"></div><span>生成巡店任务卡</span></div>
+                    <div class="flow-node"><div class="flow-dot"></div><span>87.7% 评测与复盘</span></div>
                   </div>
                 </div>
-                <div class="card-tip-tags"><span>自然语言查询改写</span><span>智能门店筛选</span><span>环线路线规划</span><span>高德地图API</span><span>任务卡生成</span><span>多区域扩展</span></div>
-                <p class="card-tip-desc">将用户自然语言输入自动改写为知识库搜索Query，按优先级规则智能筛选问题门店，集成高德地图API按地理位置生成闭环环线巡店路线，最终输出"今日巡店任务卡"。</p>
+                <div class="card-tip-tags"><span>LangGraph 13节点</span><span>精准查表防幻觉</span><span>87.7% 评测基线</span><span>FastAPI 实机回放</span><span>5章工程证据流</span><span>支持A4 PDF导出</span></div>
+                <p class="card-tip-desc">佳农华东一线真实痛点出发，完整呈现弃用纯向量 RAG、Coze v1（87.7%）到 LangGraph 13 节点状态机（46/46）的架构权衡、防幻觉护栏、量化评测与踩坑复盘。</p>
               </div>
             </div>
             <div class="agent-card has-tip" data-view="agent-fenxi">
@@ -194,27 +204,6 @@
           </div>
 
           <div class="agent-bottom-area"></div>
-        </div>
-      </div>
-
-      <!-- ====== VIEW: AI巡店助手 ====== -->
-      <div class="agent-view agent-chat-view" id="view-agent-xundian" style="display:none;">
-        <div class="agent-chat-header">
-          <button class="agent-chat-back" data-view="dashboard"><i class="fa-solid fa-chevron-left"></i></button>
-          <div class="agent-chat-header-icon" style="background:#8680e3;"><i class="fa-solid fa-store"></i></div>
-          <div class="agent-chat-header-info">
-            <div class="agent-chat-header-name" data-en="AI Store Inspector" data-zh="AI巡店助手">AI巡店助手</div>
-            <div class="agent-chat-header-status"><span></span><span data-en="Online" data-zh="在线">Online</span></div>
-          </div>
-        </div>
-        <div class="agent-chat-messages" data-agent="xundian">
-          <div class="agent-chat-welcome">
-            <p data-en="Hello! I'm the AI Store Inspector. I can help you plan store inspection routes, generate inspection reports, and analyze store data. How can I help you?" data-zh="你好！我是AI巡店助手，可以帮你规划门店巡检路线、生成巡店报告、分析门店数据。请问有什么需要帮助的？">你好！我是AI巡店助手，可以帮你规划门店巡检路线、生成巡店报告、分析门店数据。请问有什么需要帮助的？</p>
-          </div>
-        </div>
-        <div class="agent-chat-inputbar">
-          <textarea class="agent-chat-input" rows="1" data-en-placeholder="Type your question..." data-zh-placeholder="输入你的问题..." placeholder="输入你的问题..." autocomplete="off"></textarea>
-          <button class="agent-chat-sendbtn" type="button"><i class="fa-solid fa-paper-plane"></i></button>
         </div>
       </div>
 
@@ -372,7 +361,7 @@
               <div class="btc-tags">
                 <span>Coze API</span><span>SSE Polling</span><span>File Upload</span>
               </div>
-              <p class="btc-desc" data-en="All 4 AI Agents on this page communicate in real-time via the Coze API. A polling mechanism (2s interval, max 120s) waits for async replies, with file upload support sending file_id alongside messages. Workflow-type Agents use SSE streaming, with the frontend parsing multiple response formats (message/content/data/output) for compatibility." data-zh="本页面的 4 个 AI Agent 均通过 Coze API 实时对话。采用轮询机制（2s 间隔，最长 120s）等待异步回复，支持文件上传后附带 file_id 发送。工作流类 Agent 使用 SSE 流式接口，前端解析多种返回格式（message/content/data/output）确保兼容性。">本页面的 4 个 AI Agent 均通过 Coze API 实时对话。采用轮询机制（2s 间隔，最长 120s）等待异步回复，支持文件上传后附带 file_id 发送。工作流类 Agent 使用 SSE 流式接口，前端解析多种返回格式（message/content/data/output）确保兼容性。</p>
+              <p class="btc-desc" data-en="All 3 AI chat agents on this page communicate in real-time via the Coze API. A polling mechanism (2s interval, max 120s) waits for async replies, with file upload support sending file_id alongside messages. Workflow-type Agents use SSE streaming, with the frontend parsing multiple response formats (message/content/data/output) for compatibility." data-zh="本页面的 3 个 AI 对话 Agent 通过 Coze API 实时对话。采用轮询机制（2s 间隔，最长 120s）等待异步回复，支持文件上传后附带 file_id 发送。工作流类 Agent 使用 SSE 流式接口，前端解析多种返回格式（message/content/data/output）确保兼容性。">本页面的 3 个 AI 对话 Agent 通过 Coze API 实时对话。采用轮询机制（2s 间隔，最长 120s）等待异步回复，支持文件上传后附带 file_id 发送。工作流类 Agent 使用 SSE 流式接口，前端解析多种返回格式（message/content/data/output）确保兼容性。</p>
             </div>
           </div>
 
@@ -470,7 +459,6 @@
 
       // Agent configs: viewId -> { bot_id, name, type }
       var agentConfigs = {
-        'agent-xundian': { bot_id: '7639738384079929363', name: 'AI巡店助手' },
         'agent-fenxi':   { bot_id: '7649438806025879558', name: 'AI智能分析助理' },
         'agent-hetong':  { bot_id: '7629731934230380594', name: 'AI智能合同' },
         'agent-kefu':    { bot_id: '7628623001585074219', name: 'AI智能客服' }
@@ -515,6 +503,14 @@
         card.addEventListener('click', function(e) {
           e.preventDefault();
           switchView(this.getAttribute('data-view'));
+        });
+      });
+
+      // Cards that hand off to a standalone project page
+      document.querySelectorAll('.agent-card[data-href]').forEach(function(card) {
+        card.style.cursor = 'pointer';
+        card.addEventListener('click', function() {
+          window.location.href = this.getAttribute('data-href');
         });
       });
 
@@ -855,38 +851,7 @@
           messages.appendChild(typing);
           messages.scrollTop = messages.scrollHeight;
 
-          if (viewId === 'agent-xundian' && !currentFile) {
-            fetch('https://ninety-actors-create.loca.lt/store-visit', {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                'Bypass-Tunnel-Reminder': 'true'
-              },
-              body: JSON.stringify({ user_input: text })
-            })
-            .then(function(res) {
-              if (!res.ok) throw new Error('bad status');
-              return res.json();
-            })
-            .then(function(data) {
-              typing.remove();
-              var aiMsg = document.createElement('div');
-              aiMsg.className = 'chat-bubble chat-bubble-ai';
-              setBubble(aiMsg, (data && data.final_answer) || '没有返回巡店结果');
-              messages.appendChild(aiMsg);
-              messages.scrollTop = messages.scrollHeight;
-              unlockSend();
-            })
-            .catch(function() {
-              typing.remove();
-              var aiMsg = document.createElement('div');
-              aiMsg.className = 'chat-bubble chat-bubble-ai';
-              aiMsg.textContent = '巡店助手暂时没有连上，请稍后再试一次。';
-              messages.appendChild(aiMsg);
-              messages.scrollTop = messages.scrollHeight;
-              unlockSend();
-            });
-          } else if (config && (config.bot_id || config.workflow_id)) {
+          if (config && (config.bot_id || config.workflow_id)) {
             if (config.type === 'workflow') {
               typing.classList.remove('chat-typing');
               sendToCozeWorkflow(config.workflow_id, config.bot_id, text, function(reply) {
